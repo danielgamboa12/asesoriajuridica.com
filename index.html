@@ -1,0 +1,1189 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Soluciones Financieras & Jurídicas | Oficina Soacha San Mateo</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Three.js para motor gráfico 3D/4D interactivo -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & Montserrat -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome para iconografía corporativa -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        heading: ['"Montserrat"', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: {
+                            950: '#040914',
+                            900: '#071124',
+                            800: '#0d1d3a',
+                            700: '#162d56',
+                        },
+                        gold: {
+                            300: '#f5d77f',
+                            400: '#eab308',
+                            500: '#d4af37',
+                            600: '#b48a1e',
+                        },
+                        emerald: {
+                            400: '#34d399',
+                            500: '#10b981',
+                            600: '#059669',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Estilos personalizados para profundidad 4D, efectos de cristal y brillo interactivo */
+        body {
+            background-color: #040914;
+            color: #f8fafc;
+            overflow-x: hidden;
+        }
+
+        /* Canvas 4D de fondo fijo */
+        #canvas-4d {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* Fondo de Oficina Física Ejecutiva en Soacha San Mateo con superposición elegante */
+        .hero-office-bg {
+            background-image: 
+                linear-gradient(135deg, rgba(4, 9, 20, 0.90) 0%, rgba(7, 17, 36, 0.78) 50%, rgba(4, 9, 20, 0.94) 100%),
+                url('https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1920&q=85');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        @media (max-width: 768px) {
+            .hero-office-bg {
+                background-attachment: scroll;
+            }
+        }
+
+        /* Glassmorphism de alto nivel */
+        .glass-panel {
+            background: rgba(13, 29, 58, 0.55);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(212, 175, 55, 0.22);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+        }
+
+        .glass-card {
+            background: linear-gradient(145deg, rgba(16, 35, 68, 0.75) 0%, rgba(7, 17, 36, 0.88) 100%);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transform-style: preserve-3d;
+            transition: transform 0.15s ease-out, border-color 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .glass-card:hover {
+            border-color: rgba(212, 175, 55, 0.55);
+            box-shadow: 0 25px 50px -12px rgba(212, 175, 55, 0.18);
+        }
+
+        /* Efecto de reflejo dinámico (Glare) en tarjetas 3D/4D */
+        .card-glare {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            background: radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.14), transparent 65%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            z-index: 2;
+        }
+
+        .glass-card:hover .card-glare {
+            opacity: 1;
+        }
+
+        /* Elevación de elementos internos en tarjetas 3D */
+        .tilt-content {
+            transform: translateZ(24px);
+        }
+
+        /* Gradiente de texto dorado metálico */
+        .text-gold-gradient {
+            background: linear-gradient(135deg, #f5d77f 0%, #d4af37 50%, #eab308 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Animación de pulso para botón flotante de WhatsApp */
+        @keyframes pulse-ring {
+            0% {
+                transform: scale(0.9);
+                opacity: 0.85;
+            }
+            70% {
+                transform: scale(1.45);
+                opacity: 0;
+            }
+            100% {
+                transform: scale(1.45);
+                opacity: 0;
+            }
+        }
+
+        .whatsapp-pulse::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 9999px;
+            background-color: #25D366;
+            z-index: -1;
+            animation: pulse-ring 2s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+        }
+
+        /* Barra de desplazamiento elegante */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #040914;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1e3a6e;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #d4af37;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-gold-500 selection:text-navy-950">
+
+    <!-- Motor de Animación 4D Interactivo (Fondo dinámico Three.js) -->
+    <canvas id="canvas-4d"></canvas>
+
+    <!-- NAVEGACIÓN SUPERIOR -->
+    <header class="fixed top-0 left-0 right-0 z-40 transition-all duration-300 bg-navy-950/80 backdrop-blur-md border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo Corporativo -->
+                <a href="#inicio" class="flex items-center gap-3 group">
+                    <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-gold-400 to-gold-600 flex items-center justify-center text-navy-950 font-heading font-extrabold text-xl shadow-lg shadow-gold-500/20 group-hover:scale-105 transition-transform">
+                        <i class="fa-solid fa-scale-balanced"></i>
+                    </div>
+                    <div>
+                        <span class="font-heading font-extrabold text-lg sm:text-xl tracking-tight text-white block leading-none">
+                            CREDIPRO <span class="text-gold-400">LEGAL</span>
+                        </span>
+                        <span class="text-[11px] uppercase tracking-widest text-emerald-400 font-semibold block mt-1">
+                            Sede Soacha · San Mateo
+                        </span>
+                    </div>
+                </a>
+
+                <!-- Enlaces Desktop -->
+                <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-300">
+                    <a href="#nosotros" class="hover:text-gold-400 transition-colors">Nosotros y Garantías</a>
+                    <a href="#servicios" class="hover:text-gold-400 transition-colors">Servicios</a>
+                    <a href="#testimonios" class="hover:text-gold-400 transition-colors">Clientes Satisfechos</a>
+                    <a href="#oficina" class="hover:text-gold-400 transition-colors">Oficina San Mateo</a>
+                </nav>
+
+                <!-- Botón de contacto directo con número visible -->
+                <div class="flex items-center gap-3">
+                    <a href="https://wa.me/573118954342?text=Hola,%20quisiera%20informaci%C3%B3n%20sobre%20sus%20servicios%20en%20la%20oficina%20de%20Soacha%20San%20Mateo" 
+                       target="_blank" rel="noopener noreferrer"
+                       class="inline-flex items-center gap-2 bg-gradient-to-r from-emerald-500 to-emerald-600 hover:from-emerald-400 hover:to-emerald-500 text-white font-semibold px-4 py-2.5 rounded-xl text-xs sm:text-sm shadow-lg shadow-emerald-500/25 transition-all hover:-translate-y-0.5">
+                        <i class="fa-brands fa-whatsapp text-lg"></i>
+                        <span>311 895 4342</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="relative z-10">
+
+        <!-- 1. SECCIÓN HERO CON FONDO DE OFICINA FÍSICA EN SOACHA SAN MATEO -->
+        <section id="inicio" class="hero-office-bg relative min-h-screen flex items-center pt-28 pb-20 border-b border-gold-500/20">
+            <!-- Viñeta sutil para mayor contraste -->
+            <div class="absolute inset-0 bg-gradient-to-t from-navy-950 via-transparent to-navy-950/60 pointer-events-none"></div>
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
+                <div class="grid lg:grid-cols-12 gap-12 items-center">
+                    
+                    <!-- Columna Izquierda: Propuesta de Valor -->
+                    <div class="lg:col-span-7 space-y-6">
+                        <!-- Badge Ubicación Física -->
+                        <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-navy-900/90 border border-gold-400/40 shadow-lg backdrop-blur-md">
+                            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping"></span>
+                            <span class="text-xs sm:text-sm font-semibold text-gold-300 tracking-wide">
+                                📍 Oficina Física en Soacha - Sector San Mateo
+                            </span>
+                        </div>
+
+                        <h1 class="font-heading font-extrabold text-3xl sm:text-5xl lg:text-6xl leading-tight text-white">
+                            Recupera tu <span class="text-gold-gradient">Vida Crediticia</span> y Resuelve tus Trámites con Respaldo Real
+                        </h1>
+
+                        <p class="text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl">
+                            Especialistas en <strong class="text-white">eliminación legal de reportes negativos en DataCrédito y castigos</strong>, <strong class="text-white">aumento de score crediticio</strong>, aprobación de todo tipo de créditos, eliminación de comparendos y retiro ágil de cesantías. Atención presencial y garantizada en nuestra sede ejecutiva.
+                        </p>
+
+                        <!-- Botones de Acción Hero -->
+                        <div class="flex flex-col sm:flex-row gap-4 pt-2">
+                            <a href="https://wa.me/573118954342?text=Hola,%20quisiera%20informaci%C3%B3n%20sobre%20sus%20servicios%20en%20la%20oficina%20de%20Soacha%20San%20Mateo" 
+                               target="_blank" rel="noopener noreferrer"
+                               class="inline-flex items-center justify-center gap-3 bg-gradient-to-r from-gold-500 to-gold-600 hover:from-gold-400 hover:to-gold-500 text-navy-950 font-heading font-bold px-7 py-4 rounded-2xl text-sm sm:text-base shadow-xl shadow-gold-500/25 transition-all hover:scale-[1.02]">
+                                <i class="fa-brands fa-whatsapp text-xl"></i>
+                                <span>Asesoría Inmediata por WhatsApp</span>
+                            </a>
+                            <a href="#servicios" 
+                               class="inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/15 text-white border border-white/20 font-semibold px-7 py-4 rounded-2xl text-sm sm:text-base backdrop-blur-md transition-all">
+                                <span>Explorar Servicios</span>
+                                <i class="fa-solid fa-arrow-down text-gold-400"></i>
+                            </a>
+                        </div>
+
+                        <!-- Sellos de confianza rápida -->
+                        <div class="grid grid-cols-3 gap-4 pt-6 border-t border-white/10 max-w-xl">
+                            <div>
+                                <div class="text-gold-400 font-heading font-extrabold text-xl sm:text-2xl">100% Legal</div>
+                                <div class="text-xs text-slate-400">Ley Habeas Data</div>
+                            </div>
+                            <div>
+                                <div class="text-emerald-400 font-heading font-extrabold text-xl sm:text-2xl">Sede Física</div>
+                                <div class="text-xs text-slate-400">Soacha San Mateo</div>
+                            </div>
+                            <div>
+                                <div class="text-white font-heading font-extrabold text-xl sm:text-2xl">Garantía</div>
+                                <div class="text-xs text-slate-400">Respaldo por Escrito</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Columna Derecha: Tarjeta Ejecutiva 3D/4D interactiva -->
+                    <div class="lg:col-span-5">
+                        <div class="glass-card rounded-3xl p-6 sm:p-8 border border-gold-400/30 shadow-2xl" data-tilt>
+                            <div class="card-glare"></div>
+                            <div class="tilt-content space-y-5">
+                                <div class="flex items-center justify-between border-b border-white/10 pb-4">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-12 h-12 rounded-2xl bg-emerald-500/20 border border-emerald-400/40 flex items-center justify-center text-emerald-400 text-xl">
+                                            <i class="fa-solid fa-building-shield"></i>
+                                        </div>
+                                        <div>
+                                            <h3 class="font-heading font-bold text-white text-base">Atención Presencial</h3>
+                                            <p class="text-xs text-gold-300">Oficina Ejecutiva San Mateo</p>
+                                        </div>
+                                    </div>
+                                    <span class="px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-bold border border-emerald-500/30">
+                                        Abierto Hoy
+                                    </span>
+                                </div>
+
+                                <p class="text-sm text-slate-300 leading-relaxed">
+                                    Visítanos en nuestra oficina física en <strong class="text-white">Soacha, San Mateo</strong> o inicia tu estudio de viabilidad desde tu celular sin intermediarios ni riesgos.
+                                </p>
+
+                                <ul class="space-y-3 text-sm">
+                                    <li class="flex items-center gap-3 text-slate-200">
+                                        <i class="fa-solid fa-circle-check text-gold-400"></i>
+                                        <span>Limpieza de DataCrédito y TransUnion</span>
+                                    </li>
+                                    <li class="flex items-center gap-3 text-slate-200">
+                                        <i class="fa-solid fa-circle-check text-gold-400"></i>
+                                        <span>Levantamiento de Reportes de Castigos</span>
+                                    </li>
+                                    <li class="flex items-center gap-3 text-slate-200">
+                                        <i class="fa-solid fa-circle-check text-gold-400"></i>
+                                        <span>Aumento de Score Crediticio</span>
+                                    </li>
+                                    <li class="flex items-center gap-3 text-slate-200">
+                                        <i class="fa-solid fa-circle-check text-gold-400"></i>
+                                        <span>Créditos aprobados incluso reportado</span>
+                                    </li>
+                                    <li class="flex items-center gap-3 text-slate-200">
+                                        <i class="fa-solid fa-circle-check text-gold-400"></i>
+                                        <span>Eliminación de Comparendos SIMIT</span>
+                                    </li>
+                                    <li class="flex items-center gap-3 text-slate-200">
+                                        <i class="fa-solid fa-circle-check text-gold-400"></i>
+                                        <span>Retiro rápido de Cesantías</span>
+                                    </li>
+                                </ul>
+
+                                <div class="pt-2">
+                                    <a href="https://wa.me/573118954342?text=Hola,%20deseo%20agendar%20una%20cita%20o%20estudio%20en%20la%20oficina%20de%20Soacha%20San%20Mateo" 
+                                       target="_blank" rel="noopener noreferrer"
+                                       class="w-full flex items-center justify-center gap-2 bg-emerald-500 hover:bg-emerald-400 text-navy-950 font-heading font-bold py-3.5 px-5 rounded-xl transition-all shadow-lg">
+                                        <i class="fa-brands fa-whatsapp text-lg"></i>
+                                        <span>Solicitar Estudio Ahora · 311 895 4342</span>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. PÁRRAFO CORPORATIVO DE SERVICIOS Y GARANTÍAS -->
+        <section id="nosotros" class="py-20 relative">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="glass-panel rounded-3xl p-8 sm:p-12 lg:p-14 relative overflow-hidden">
+                    <!-- Decoración luminosa -->
+                    <div class="absolute -top-24 -right-24 w-72 h-72 bg-gold-500/10 rounded-full blur-3xl pointer-events-none"></div>
+                    <div class="absolute -bottom-24 -left-24 w-72 h-72 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+                    <div class="max-w-4xl mx-auto text-center space-y-6">
+                        <span class="inline-block px-4 py-1.5 rounded-full bg-gold-500/15 border border-gold-400/30 text-gold-300 text-xs font-bold uppercase tracking-widest">
+                            Respaldo Jurídico y Financiero Comprobado
+                        </span>
+                        <h2 class="font-heading font-extrabold text-2xl sm:text-4xl text-white">
+                            Nuestros Servicios y <span class="text-gold-gradient">Garantías Reales por Escrito</span>
+                        </h2>
+                        
+                        <!-- Párrafo principal persuasivo solicitando servicios y garantías -->
+                        <p class="text-slate-200 text-base sm:text-lg leading-relaxed text-justify sm:text-center">
+                            Desde nuestra <strong class="text-gold-300">oficina física ubicada estratégicamente en Soacha, sector San Mateo</strong>, brindamos soluciones jurídicas y financieras integrales diseñadas para devolverle la tranquilidad y el poder adquisitivo a los colombianos. Nos especializamos en la <strong class="text-white">eliminación definitiva de reportes negativos en DataCrédito y centrales de riesgo</strong>, el saneamiento jurídico de <strong class="text-white">reportes de castigos (cartera castigada)</strong>, el <strong class="text-white">aumento estratégico de tu score crediticio</strong> para que los bancos te abran las puertas, la gestión y aprobación de <strong class="text-white">todo tipo de créditos</strong> (libre inversión, libranza, vehículo, vivienda y líneas especiales para reportados), la <strong class="text-white">eliminación y prescripción de comparendos de tránsito ante el SIMIT</strong>, y el trámite ágil para el <strong class="text-white">retiro de tus cesantías</strong> sin demoras innecesarias. Todo nuestro trabajo está respaldado por <strong class="text-emerald-400">garantías reales y verificables por escrito</strong>: operamos estrictamente bajo el marco legal de la <em>Ley de Habeas Data (Ley 1266 de 2008 y Ley 2157 de 2021)</em>, realizamos un diagnóstico previo transparente, protegemos tu información con absoluta confidencialidad y te atendemos cara a cara en nuestras instalaciones para que tengas total seguridad en cada etapa de tu proceso.
+                        </p>
+                    </div>
+
+                    <!-- 4 Pilares de Garantía con Efecto 3D Tilt -->
+                    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 mt-12">
+                        <div class="glass-card rounded-2xl p-6" data-tilt>
+                            <div class="card-glare"></div>
+                            <div class="tilt-content space-y-3">
+                                <div class="w-12 h-12 rounded-xl bg-gold-500/20 text-gold-400 flex items-center justify-center text-xl">
+                                    <i class="fa-solid fa-file-contract"></i>
+                                </div>
+                                <h3 class="font-heading font-bold text-white text-lg">Garantía por Escrito</h3>
+                                <p class="text-sm text-slate-300 leading-relaxed">
+                                    Formalizamos cada gestión con contrato y respaldo documental claro, sin promesas vacías ni letras pequeñas.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="glass-card rounded-2xl p-6" data-tilt>
+                            <div class="card-glare"></div>
+                            <div class="tilt-content space-y-3">
+                                <div class="w-12 h-12 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-xl">
+                                    <i class="fa-solid fa-location-dot"></i>
+                                </div>
+                                <h3 class="font-heading font-bold text-white text-lg">Oficina Física Real</h3>
+                                <p class="text-sm text-slate-300 leading-relaxed">
+                                    Contamos con sede física en Soacha, San Mateo para brindarte confianza, seguimiento presencial y atención directa.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="glass-card rounded-2xl p-6" data-tilt>
+                            <div class="card-glare"></div>
+                            <div class="tilt-content space-y-3">
+                                <div class="w-12 h-12 rounded-xl bg-blue-500/20 text-blue-400 flex items-center justify-center text-xl">
+                                    <i class="fa-solid fa-gavel"></i>
+                                </div>
+                                <h3 class="font-heading font-bold text-white text-lg">100% Marco Legal</h3>
+                                <p class="text-sm text-slate-300 leading-relaxed">
+                                    Procesos fundamentados en la Ley Estatutaria de Habeas Data y normativa vigente de tránsito y fondos de pensiones.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="glass-card rounded-2xl p-6" data-tilt>
+                            <div class="card-glare"></div>
+                            <div class="tilt-content space-y-3">
+                                <div class="w-12 h-12 rounded-xl bg-purple-500/20 text-purple-400 flex items-center justify-center text-xl">
+                                    <i class="fa-solid fa-user-shield"></i>
+                                </div>
+                                <h3 class="font-heading font-bold text-white text-lg">Confidencialidad Total</h3>
+                                <p class="text-sm text-slate-300 leading-relaxed">
+                                    Tus datos financieros y personales están protegidos bajo estrictos protocolos de privacidad y ética profesional.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. CATÁLOGO DE SERVICIOS (TARJETAS INTERACTIVAS EN 3D/4D) -->
+        <section id="servicios" class="py-20 relative">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+                    <span class="inline-block px-4 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-xs font-bold uppercase tracking-widest">
+                        Portafolio Especializado
+                    </span>
+                    <h2 class="font-heading font-extrabold text-3xl sm:text-5xl text-white">
+                        Soluciones Efectivas a tu <span class="text-gold-gradient">Medida</span>
+                    </h2>
+                    <p class="text-slate-300 text-base sm:text-lg">
+                        Selecciona el servicio que necesitas y recibe asesoría inmediata directamente con nuestros especialistas en Soacha San Mateo.
+                    </p>
+                </div>
+
+                <!-- Grid de 6 Servicios Principales -->
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    
+                    <!-- Servicio 1: Eliminación de Reportes Negativos -->
+                    <div class="glass-card rounded-3xl p-7 flex flex-col justify-between" data-tilt>
+                        <div class="card-glare"></div>
+                        <div class="tilt-content space-y-4">
+                            <div class="flex items-center justify-between">
+                                <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-gold-400/25 to-gold-600/10 border border-gold-400/40 flex items-center justify-center text-gold-400 text-2xl">
+                                    <i class="fa-solid fa-chart-line"></i>
+                                </div>
+                                <span class="text-xs font-bold px-3 py-1 rounded-full bg-gold-500/15 text-gold-300 border border-gold-500/30">
+                                    Alta Demanda
+                                </span>
+                            </div>
+                            <h3 class="font-heading font-bold text-xl text-white">
+                                Eliminación de Reportes Negativos de DataCrédito
+                            </h3>
+                            <p class="text-sm text-slate-300 leading-relaxed">
+                                Limpiamos legalmente tus reportes negativos en DataCrédito, TransUnion (CIFIN) y Procrédito por caducidad, indebida notificación o inconsistencias jurídicas, elevando tu puntaje crediticio.
+                            </p>
+                            <ul class="space-y-2 text-xs text-slate-300 pt-2">
+                                <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-400"></i> Diagnóstico detallado de centrales</li>
+                                <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-400"></i> Reclamación directa bajo Ley 2157</li>
+                            </ul>
+                        </div>
+                        <div class="tilt-content pt-6 mt-6 border-t border-white/10">
+                            <a href="https://wa.me/573118954342?text=Hola,%20me%20interesa%20el%20servicio%20de%20Eliminaci%C3%B3n%20de%20Reportes%20Negativos%20de%20DataCr%C3%A9dito" 
+                               target="_blank" rel="noopener noreferrer"
+                               class="w-full inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-gold-500 text-white hover:text-navy-950 font-heading font-bold py-3 px-4 rounded-xl text-sm transition-all">
+                                <i class="fa-brands fa-whatsapp text-base"></i>
+                                <span>Consultar este Servicio</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Servicio 2: Reportes de Castigos -->
+                    <div class="glass-card rounded-3xl p-7 flex flex-col justify-between" data-tilt>
+                        <div class="card-glare"></div>
+                        <div class="tilt-content space-y-4">
+                            <div class="flex items-center justify-between">
+                                <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-emerald-400/25 to-emerald-600/10 border border-emerald-400/40 flex items-center justify-center text-emerald-400 text-2xl">
+                                    <i class="fa-solid fa-shield-halved"></i>
+                                </div>
+                                <span class="text-xs font-bold px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
+                                    Gestión Jurídica
+                                </span>
+                            </div>
+                            <h3 class="font-heading font-bold text-xl text-white">
+                                Eliminación de Reportes de Castigos
+                            </h3>
+                            <p class="text-sm text-slate-300 leading-relaxed">
+                                ¿Tienes cartera castigada o deudas vendidas a casas de cobranza? Nuestro equipo jurídico realiza el saneamiento especializado para levantar reportes castigados de difícil manejo.
+                            </p>
+                            <ul class="space-y-2 text-xs text-slate-300 pt-2">
+                                <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-400"></i> Saneamiento de cartera castigada</li>
+                                <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-400"></i> Defensa frente a casas de cobranza</li>
+                            </ul>
+                        </div>
+                        <div class="tilt-content pt-6 mt-6 border-t border-white/10">
+                            <a href="https://wa.me/573118954342?text=Hola,%20necesito%20asesor%C3%ADa%20para%20Eliminar%20Reportes%20de%20Castigos" 
+                               target="_blank" rel="noopener noreferrer"
+                               class="w-full inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-gold-500 text-white hover:text-navy-950 font-heading font-bold py-3 px-4 rounded-xl text-sm transition-all">
+                                <i class="fa-brands fa-whatsapp text-base"></i>
+                                <span>Consultar este Servicio</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Servicio 3: Aumento de Score Crediticio -->
+                    <div class="glass-card rounded-3xl p-7 flex flex-col justify-between" data-tilt>
+                        <div class="card-glare"></div>
+                        <div class="tilt-content space-y-4">
+                            <div class="flex items-center justify-between">
+                                <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-purple-400/25 to-indigo-600/10 border border-purple-400/40 flex items-center justify-center text-purple-300 text-2xl">
+                                    <i class="fa-solid fa-arrow-trend-up"></i>
+                                </div>
+                                <span class="text-xs font-bold px-3 py-1 rounded-full bg-purple-500/15 text-purple-300 border border-purple-500/30">
+                                    Perfilamiento VIP
+                                </span>
+                            </div>
+                            <h3 class="font-heading font-bold text-xl text-white">
+                                Aumento de Score Crediticio
+                            </h3>
+                            <p class="text-sm text-slate-300 leading-relaxed">
+                                Elevamos tu puntaje en DataCrédito y TransUnion mediante perfilamiento financiero estratégico, optimización de capacidad de endeudamiento y actualización positiva de hábitos ante entidades bancarias.
+                            </p>
+                            <ul class="space-y-2 text-xs text-slate-300 pt-2">
+                                <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-400"></i> Optimización de capacidad de pago</li>
+                                <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-400"></i> Mayor aprobación bancaria y mejores tasas</li>
+                            </ul>
+                        </div>
+                        <div class="tilt-content pt-6 mt-6 border-t border-white/10">
+                            <a href="https://wa.me/573118954342?text=Hola,%20me%20interesa%20el%20servicio%20de%20Aumento%20de%20Score%20Crediticio" 
+                               target="_blank" rel="noopener noreferrer"
+                               class="w-full inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-gold-500 text-white hover:text-navy-950 font-heading font-bold py-3 px-4 rounded-xl text-sm transition-all">
+                                <i class="fa-brands fa-whatsapp text-base"></i>
+                                <span>Consultar este Servicio</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Servicio 4: Todo Tipo de Créditos -->
+                    <div class="glass-card rounded-3xl p-7 flex flex-col justify-between" data-tilt>
+                        <div class="card-glare"></div>
+                        <div class="tilt-content space-y-4">
+                            <div class="flex items-center justify-between">
+                                <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-blue-400/25 to-blue-600/10 border border-blue-400/40 flex items-center justify-center text-blue-400 text-2xl">
+                                    <i class="fa-solid fa-hand-holding-dollar"></i>
+                                </div>
+                                <span class="text-xs font-bold px-3 py-1 rounded-full bg-blue-500/15 text-blue-300 border border-blue-500/30">
+                                    Aprobación Ágil
+                                </span>
+                            </div>
+                            <h3 class="font-heading font-bold text-xl text-white">
+                                Todo Tipo de Créditos
+                            </h3>
+                            <p class="text-sm text-slate-300 leading-relaxed">
+                                Te conectamos con las mejores opciones financieras del mercado: créditos de libre inversión, libranza para empleados y pensionados, crédito vehicular, hipotecario y opciones para reportados.
+                            </p>
+                            <ul class="space-y-2 text-xs text-slate-300 pt-2">
+                                <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-400"></i> Libre inversión, libranza y pensionados</li>
+                                <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-400"></i> Estudio de viabilidad inmediato</li>
+                            </ul>
+                        </div>
+                        <div class="tilt-content pt-6 mt-6 border-t border-white/10">
+                            <a href="https://wa.me/573118954342?text=Hola,%20quisiera%20informaci%C3%B3n%20sobre%20solicitud%20de%20Cr%C3%A9ditos" 
+                               target="_blank" rel="noopener noreferrer"
+                               class="w-full inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-gold-500 text-white hover:text-navy-950 font-heading font-bold py-3 px-4 rounded-xl text-sm transition-all">
+                                <i class="fa-brands fa-whatsapp text-base"></i>
+                                <span>Consultar este Servicio</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Servicio 4: Eliminación de Comparendos -->
+                    <div class="glass-card rounded-3xl p-7 flex flex-col justify-between" data-tilt>
+                        <div class="card-glare"></div>
+                        <div class="tilt-content space-y-4">
+                            <div class="flex items-center justify-between">
+                                <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-amber-400/25 to-amber-600/10 border border-amber-400/40 flex items-center justify-center text-amber-400 text-2xl">
+                                    <i class="fa-solid fa-car-burst"></i>
+                                </div>
+                                <span class="text-xs font-bold px-3 py-1 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30">
+                                    SIMIT & Movilidad
+                                </span>
+                            </div>
+                            <h3 class="font-heading font-bold text-xl text-white">
+                                Eliminación de Comparendos
+                            </h3>
+                            <p class="text-sm text-slate-300 leading-relaxed">
+                                Quedarte a paz y salvo con tránsito es posible. Gestionamos legalmente la prescripción, revocatoria directa e impugnación de comparendos y fotomultas ante el SIMIT a nivel nacional.
+                            </p>
+                            <ul class="space-y-2 text-xs text-slate-300 pt-2">
+                                <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-400"></i> Prescripción y caducidad de multas</li>
+                                <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-400"></i> Desbloqueo para renovar licencia</li>
+                            </ul>
+                        </div>
+                        <div class="tilt-content pt-6 mt-6 border-t border-white/10">
+                            <a href="https://wa.me/573118954342?text=Hola,%20deseo%20informaci%C3%B3n%20para%20la%20Eliminaci%C3%B3n%20de%20Comparendos" 
+                               target="_blank" rel="noopener noreferrer"
+                               class="w-full inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-gold-500 text-white hover:text-navy-950 font-heading font-bold py-3 px-4 rounded-xl text-sm transition-all">
+                                <i class="fa-brands fa-whatsapp text-base"></i>
+                                <span>Consultar este Servicio</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Servicio 6: Retiros de Cesantías -->
+                    <div class="glass-card rounded-3xl p-7 flex flex-col justify-between" data-tilt>
+                        <div class="card-glare"></div>
+                        <div class="tilt-content space-y-4">
+                            <div class="flex items-center justify-between">
+                                <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-emerald-400/25 to-teal-600/10 border border-emerald-400/40 flex items-center justify-center text-emerald-400 text-2xl">
+                                    <i class="fa-solid fa-vault"></i>
+                                </div>
+                                <span class="text-xs font-bold px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
+                                    Desembolso Rápido
+                                </span>
+                            </div>
+                            <h3 class="font-heading font-bold text-xl text-white">
+                                Retiros de Cesantías Sin Demoras
+                            </h3>
+                            <p class="text-sm text-slate-300 leading-relaxed">
+                                Te asesoramos y gestionamos el retiro rápido y seguro de tus cesantías en cualquier fondo (Porvenir, Protección, Colfondos, Skandia o FNA) para vivienda, educación o terminación de contrato.
+                            </p>
+                            <ul class="space-y-2 text-xs text-slate-300 pt-2">
+                                <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-400"></i> Todos los fondos de cesantías</li>
+                                <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-400"></i> Trámite ágil y atención en San Mateo</li>
+                            </ul>
+                        </div>
+                        <div class="tilt-content pt-6 mt-6 border-t border-white/10">
+                            <a href="https://wa.me/573118954342?text=Hola,%20necesito%20ayuda%20para%20el%20Retiro%20de%20mis%20Cesant%C3%ADas" 
+                               target="_blank" rel="noopener noreferrer"
+                               class="w-full inline-flex items-center justify-center gap-2 bg-gradient-to-r from-emerald-500 to-emerald-600 hover:from-emerald-400 hover:to-emerald-500 text-navy-950 font-heading font-bold py-3 px-4 rounded-xl text-sm transition-all shadow-lg">
+                                <i class="fa-brands fa-whatsapp text-base"></i>
+                                <span>Consultar este Servicio</span>
+                            </a>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. SECCIÓN DE CLIENTES SATISFECHOS Y MÉTRICAS DE ÉXITO -->
+        <section id="testimonios" class="py-20 relative border-t border-white/10 bg-navy-900/40">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                
+                <!-- Contadores de Impacto -->
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
+                    <div class="glass-panel rounded-2xl p-6 text-center">
+                        <div class="text-3xl sm:text-4xl font-heading font-extrabold text-gold-400 counter" data-target="1850">0</div>
+                        <div class="text-xs sm:text-sm text-slate-300 mt-1 font-medium">+ Casos Exitosos</div>
+                    </div>
+                    <div class="glass-panel rounded-2xl p-6 text-center">
+                        <div class="text-3xl sm:text-4xl font-heading font-extrabold text-emerald-400 counter" data-target="98">0</div>
+                        <div class="text-xs sm:text-sm text-slate-300 mt-1 font-medium">% Efectividad Legal</div>
+                    </div>
+                    <div class="glass-panel rounded-2xl p-6 text-center">
+                        <div class="text-3xl sm:text-4xl font-heading font-extrabold text-white counter" data-target="100">0</div>
+                        <div class="text-xs sm:text-sm text-slate-300 mt-1 font-medium">% Garantía Escrita</div>
+                    </div>
+                    <div class="glass-panel rounded-2xl p-6 text-center">
+                        <div class="text-3xl sm:text-4xl font-heading font-extrabold text-gold-300">San Mateo</div>
+                        <div class="text-xs sm:text-sm text-slate-300 mt-1 font-medium">Oficina Física Soacha</div>
+                    </div>
+                </div>
+
+                <div class="text-center max-w-3xl mx-auto mb-14 space-y-3">
+                    <span class="inline-block px-4 py-1.5 rounded-full bg-gold-500/15 border border-gold-400/30 text-gold-300 text-xs font-bold uppercase tracking-widest">
+                        Testimonios Reales
+                    </span>
+                    <h2 class="font-heading font-extrabold text-3xl sm:text-4xl text-white">
+                        Nuestros <span class="text-gold-gradient">Clientes Satisfechos</span>
+                    </h2>
+                    <p class="text-slate-300 text-sm sm:text-base">
+                        Historias reales de personas en Soacha y Bogotá que visitaron nuestra oficina en San Mateo y recuperaron su tranquilidad financiera.
+                    </p>
+                </div>
+
+                <!-- Tarjetas de Testimonios -->
+                <div class="grid md:grid-cols-3 gap-8">
+                    <!-- Testimonio 1 -->
+                    <div class="glass-card rounded-3xl p-7 space-y-4" data-tilt>
+                        <div class="card-glare"></div>
+                        <div class="tilt-content space-y-4">
+                            <div class="flex items-center justify-between">
+                                <div class="flex text-gold-400 text-sm gap-1">
+                                    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                                </div>
+                                <span class="text-[11px] bg-emerald-500/20 text-emerald-300 px-2.5 py-1 rounded-full font-semibold">
+                                    <i class="fa-solid fa-circle-check mr-1"></i>Caso Verificado
+                                </span>
+                            </div>
+                            <p class="text-sm text-slate-200 italic leading-relaxed">
+                                "Tenía un reporte castigado desde hace años en DataCrédito y ningún banco me prestaba. Fui directamente a su oficina en Soacha San Mateo, me dieron garantía por escrito y en pocas semanas eliminaron el reporte. Hoy ya tengo mi crédito aprobado."
+                            </p>
+                            <div class="pt-4 border-t border-white/10 flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-full bg-gold-500/20 border border-gold-400/40 flex items-center justify-center font-heading font-bold text-gold-300">
+                                    CM
+                                </div>
+                                <div>
+                                    <div class="font-heading font-bold text-white text-sm">Carlos Andrés Mendoza</div>
+                                    <div class="text-xs text-slate-400">Eliminación de Reporte Castigado · Soacha</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Testimonio 2 -->
+                    <div class="glass-card rounded-3xl p-7 space-y-4" data-tilt>
+                        <div class="card-glare"></div>
+                        <div class="tilt-content space-y-4">
+                            <div class="flex items-center justify-between">
+                                <div class="flex text-gold-400 text-sm gap-1">
+                                    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                                </div>
+                                <span class="text-[11px] bg-emerald-500/20 text-emerald-300 px-2.5 py-1 rounded-full font-semibold">
+                                    <i class="fa-solid fa-circle-check mr-1"></i>Caso Verificado
+                                </span>
+                            </div>
+                            <p class="text-sm text-slate-200 italic leading-relaxed">
+                                "Necesitaba renovar mi licencia de conducción pero tenía 3 comparendos antiguos en el SIMIT que me bloqueaban. Me asesoraron en San Mateo con total transparencia, lograron la prescripción legal y pude renovar mi pase sin problemas."
+                            </p>
+                            <div class="pt-4 border-t border-white/10 flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-full bg-emerald-500/20 border border-emerald-400/40 flex items-center justify-center font-heading font-bold text-emerald-300">
+                                    LR
+                                </div>
+                                <div>
+                                    <div class="font-heading font-bold text-white text-sm">Luz Marina Rodríguez</div>
+                                    <div class="text-xs text-slate-400">Eliminación de Comparendos · San Mateo</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Testimonio 3 -->
+                    <div class="glass-card rounded-3xl p-7 space-y-4" data-tilt>
+                        <div class="card-glare"></div>
+                        <div class="tilt-content space-y-4">
+                            <div class="flex items-center justify-between">
+                                <div class="flex text-gold-400 text-sm gap-1">
+                                    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                                </div>
+                                <span class="text-[11px] bg-emerald-500/20 text-emerald-300 px-2.5 py-1 rounded-full font-semibold">
+                                    <i class="fa-solid fa-circle-check mr-1"></i>Caso Verificado
+                                </span>
+                            </div>
+                            <p class="text-sm text-slate-200 italic leading-relaxed">
+                                "Excelente atención y cumplimiento. Me ayudaron con el retiro rápido de mis cesantías y además me gestionaron un crédito de libre inversión con muy buena tasa. Da mucha seguridad saber que tienen oficina física donde atenderlo a uno."
+                            </p>
+                            <div class="pt-4 border-t border-white/10 flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-full bg-blue-500/20 border border-blue-400/40 flex items-center justify-center font-heading font-bold text-blue-300">
+                                    JG
+                                </div>
+                                <div>
+                                    <div class="font-heading font-bold text-white text-sm">Jhonatan Gómez</div>
+                                    <div class="text-xs text-slate-400">Retiro de Cesantías y Crédito · Bogotá</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. UBICACIÓN FÍSICA EN SOACHA SAN MATEO Y CONTACTO DIRECTO -->
+        <section id="oficina" class="py-20 relative">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="glass-panel rounded-3xl overflow-hidden grid lg:grid-cols-12">
+                    
+                    <!-- Información de la Oficina Física -->
+                    <div class="lg:col-span-6 p-8 sm:p-12 flex flex-col justify-between space-y-8 bg-gradient-to-br from-navy-900/90 to-navy-950/95">
+                        <div class="space-y-4">
+                            <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-gold-500/15 border border-gold-400/30 text-gold-300 text-xs font-bold uppercase tracking-wider">
+                                <i class="fa-solid fa-building"></i> Atención Presencial Garantizada
+                            </span>
+                            <h2 class="font-heading font-extrabold text-3xl sm:text-4xl text-white">
+                                Visita Nuestra Oficina en <span class="text-gold-gradient">Soacha, San Mateo</span>
+                            </h2>
+                            <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                                No arriesgues tu dinero ni tus documentos con desconocidos en redes sociales. Acércate a nuestra oficina física en el sector de San Mateo, Soacha, o escríbenos directamente al WhatsApp oficial para agendar tu atención personalizada.
+                            </p>
+                        </div>
+
+                        <div class="space-y-4">
+                            <div class="flex items-start gap-4 p-4 rounded-2xl bg-white/5 border border-white/10">
+                                <div class="w-10 h-10 rounded-xl bg-gold-500/20 text-gold-400 flex items-center justify-center shrink-0 mt-0.5">
+                                    <i class="fa-solid fa-map-location-dot text-lg"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-heading font-bold text-white text-sm">Ubicación Sede Principal</h4>
+                                    <p class="text-xs sm:text-sm text-slate-300 mt-0.5">Sector San Mateo, Soacha - Cundinamarca (Fácil acceso cerca a estación TransMilenio San Mateo)</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-4 p-4 rounded-2xl bg-white/5 border border-white/10">
+                                <div class="w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0 mt-0.5">
+                                    <i class="fa-brands fa-whatsapp text-xl"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-heading font-bold text-white text-sm">Línea Directa WhatsApp y Llamadas</h4>
+                                    <p class="text-base font-heading font-extrabold text-emerald-400 mt-0.5">+57 311 895 4342</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-4 p-4 rounded-2xl bg-white/5 border border-white/10">
+                                <div class="w-10 h-10 rounded-xl bg-blue-500/20 text-blue-400 flex items-center justify-center shrink-0 mt-0.5">
+                                    <i class="fa-solid fa-clock text-lg"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-heading font-bold text-white text-sm">Horario de Atención en Oficina</h4>
+                                    <p class="text-xs sm:text-sm text-slate-300 mt-0.5">Lunes a Viernes: 8:00 AM – 6:00 PM · Sábados: 9:00 AM – 2:00 PM</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Formulario Rápido conectado directo a WhatsApp -->
+                    <div class="lg:col-span-6 p-8 sm:p-12 bg-navy-800/50 border-t lg:border-t-0 lg:border-l border-white/10 flex flex-col justify-center">
+                        <h3 class="font-heading font-bold text-2xl text-white mb-2">
+                            Solicita tu Asesoría Gratuita
+                        </h3>
+                        <p class="text-sm text-slate-300 mb-6">
+                            Completa tus datos y te atenderemos de inmediato por WhatsApp con un especialista.
+                        </p>
+
+                        <form id="whatsapp-form" class="space-y-4">
+                            <div>
+                                <label for="nombre" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">Nombre Completo</label>
+                                <input type="text" id="nombre" required placeholder="Ej: Juan Pérez"
+                                       class="w-full px-4 py-3.5 rounded-xl bg-navy-950/80 border border-white/15 text-white placeholder-slate-500 focus:outline-none focus:border-gold-400 transition-colors text-sm">
+                            </div>
+
+                            <div>
+                                <label for="servicio" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">Servicio que Necesitas</label>
+                                <select id="servicio" required
+                                        class="w-full px-4 py-3.5 rounded-xl bg-navy-950/80 border border-white/15 text-white focus:outline-none focus:border-gold-400 transition-colors text-sm">
+                                    <option value="Eliminación de Reportes Negativos de DataCrédito">Eliminación de Reportes Negativos de DataCrédito</option>
+                                    <option value="Eliminación de Reportes de Castigos">Eliminación de Reportes de Castigos</option>
+                                    <option value="Aumento de Score Crediticio">Aumento de Score Crediticio</option>
+                                    <option value="Solicitud de Todo Tipo de Créditos">Solicitud de Todo Tipo de Créditos</option>
+                                    <option value="Eliminación de Comparendos SIMIT">Eliminación de Comparendos SIMIT</option>
+                                    <option value="Retiro Rápido de Cesantías">Retiro Rápido de Cesantías</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label for="modalidad" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">Preferencia de Atención</label>
+                                <select id="modalidad"
+                                        class="w-full px-4 py-3.5 rounded-xl bg-navy-950/80 border border-white/15 text-white focus:outline-none focus:border-gold-400 transition-colors text-sm">
+                                    <option value="Cita Presencial en Oficina Soacha San Mateo">Cita Presencial en Oficina Soacha San Mateo</option>
+                                    <option value="Asesoría Virtual por WhatsApp">Asesoría Virtual por WhatsApp</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label for="mensaje" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">Cuéntanos brevemente tu caso (Opcional)</label>
+                                <textarea id="mensaje" rows="3" placeholder="Escribe aquí tu consulta..."
+                                          class="w-full px-4 py-3 rounded-xl bg-navy-950/80 border border-white/15 text-white placeholder-slate-500 focus:outline-none focus:border-gold-400 transition-colors text-sm"></textarea>
+                            </div>
+
+                            <button type="submit"
+                                    class="w-full flex items-center justify-center gap-3 bg-gradient-to-r from-emerald-500 to-emerald-600 hover:from-emerald-400 hover:to-emerald-500 text-navy-950 font-heading font-extrabold py-4 px-6 rounded-xl text-base shadow-xl shadow-emerald-500/25 transition-all hover:scale-[1.01] cursor-pointer">
+                                <i class="fa-brands fa-whatsapp text-2xl"></i>
+                                <span>Enviar Consulta al 311 895 4342</span>
+                            </button>
+                        </form>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- PIE DE PÁGINA CORPORATIVO -->
+    <footer class="relative z-10 bg-navy-950 border-t border-white/10 pt-14 pb-24 sm:pb-14">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-3 gap-10 pb-10 border-b border-white/10">
+                <div class="space-y-3">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-gold-400 to-gold-600 flex items-center justify-center text-navy-950 font-heading font-extrabold text-lg">
+                            <i class="fa-solid fa-scale-balanced"></i>
+                        </div>
+                        <span class="font-heading font-extrabold text-lg text-white">
+                            CREDIPRO <span class="text-gold-400">LEGAL</span>
+                        </span>
+                    </div>
+                    <p class="text-xs text-slate-400 leading-relaxed">
+                        Firma especializada en saneamiento financiero, eliminación de reportes negativos y castigos en DataCrédito, gestión de créditos, comparendos y retiro de cesantías con oficina física en Soacha, San Mateo.
+                    </p>
+                </div>
+
+                <div>
+                    <h4 class="font-heading font-bold text-white text-sm uppercase tracking-wider mb-4">Servicios Principales</h4>
+                    <ul class="space-y-2 text-xs text-slate-400">
+                        <li>• Eliminación de Reportes Negativos DataCrédito</li>
+                        <li>• Eliminación de Reportes de Castigos</li>
+                        <li>• Aumento Estratégico de Score Crediticio</li>
+                        <li>• Todo Tipo de Créditos (Libre inversión, Libranza)</li>
+                        <li>• Eliminación y Prescripción de Comparendos</li>
+                        <li>• Retiros Rápidos de Cesantías</li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-heading font-bold text-white text-sm uppercase tracking-wider mb-4">Contacto Directo</h4>
+                    <ul class="space-y-2.5 text-xs text-slate-300">
+                        <li class="flex items-center gap-2">
+                            <i class="fa-solid fa-location-dot text-gold-400"></i>
+                            <span>Oficina Física: Soacha, Sector San Mateo</span>
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <i class="fa-brands fa-whatsapp text-emerald-400 text-base"></i>
+                            <a href="https://wa.me/573118954342?text=Hola,%20quisiera%20informaci%C3%B3n%20sobre%20sus%20servicios%20en%20la%20oficina%20de%20Soacha%20San%20Mateo" target="_blank" rel="noopener noreferrer" class="font-bold text-white hover:text-emerald-400 transition-colors">
+                                WhatsApp: 311 895 4342
+                            </a>
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <i class="fa-solid fa-shield-check text-gold-400"></i>
+                            <span>Garantía Legal bajo Ley Habeas Data</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-4">
+                <p>© <span id="current-year"></span> Soluciones Financieras & Jurídicas Soacha San Mateo. Todos los derechos reservados.</p>
+                <p>Atención Presencial y Virtual · Línea Oficial: <strong class="text-slate-300">311 895 4342</strong></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- BOTÓN FLOTANTE DE WHATSAPP (NÚMERO: 3118954342) -->
+    <a href="https://wa.me/573118954342?text=Hola,%20quisiera%20informaci%C3%B3n%20sobre%20sus%20servicios%20en%20la%20oficina%20de%20Soacha%20San%20Mateo" 
+       target="_blank" 
+       rel="noopener noreferrer"
+       aria-label="Contactar por WhatsApp al 3118954342"
+       class="fixed bottom-6 right-6 z-50 group flex items-center gap-3">
+        <!-- Etiqueta flotante informativa -->
+        <span class="hidden sm:inline-block bg-navy-900/95 text-white text-xs font-heading font-bold px-4 py-2.5 rounded-full border border-emerald-400/40 shadow-xl backdrop-blur-md group-hover:bg-emerald-600 transition-colors">
+            ¿Necesitas ayuda? Escríbenos
+        </span>
+        <!-- Botón circular oficial con pulso -->
+        <div class="whatsapp-pulse relative w-16 h-16 rounded-full bg-[#25D366] hover:bg-[#20bd5a] text-white flex items-center justify-center shadow-2xl shadow-emerald-500/40 transition-transform duration-300 group-hover:scale-110">
+            <i class="fa-brands fa-whatsapp text-4xl"></i>
+        </div>
+    </a>
+
+    <!-- SCRIPTS DE INTERACTIVIDAD, MOTOR 4D THREE.JS Y EFECTO 3D TILT -->
+    <script>
+        // Actualizar año automáticamente
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+
+        // 1. MOTOR GRÁFICO 4D (Three.js - Red Geométrica Financiera + Partículas Profundas Reactivas al Mouse y Scroll)
+        window.addEventListener('load', function () {
+            try {
+                const canvas = document.getElementById('canvas-4d');
+                const scene = new THREE.Scene();
+
+                const camera = new THREE.PerspectiveCamera(65, window.innerWidth / window.innerHeight, 0.1, 1000);
+                camera.position.z = 32;
+
+                const renderer = new THREE.WebGLRenderer({
+                    canvas: canvas,
+                    alpha: true,
+                    antialias: true
+                });
+                renderer.setSize(window.innerWidth, window.innerHeight);
+                renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+                // Grupo principal 4D
+                const group4D = new THREE.Group();
+                scene.add(group4D);
+
+                // Partículas doradas y esmeralda flotando en profundidad 3D
+                const particlesCount = 240;
+                const posArray = new Float32Array(particlesCount * 3);
+                const colorArray = new Float32Array(particlesCount * 3);
+
+                const colorGold = new THREE.Color('#eab308');
+                const colorEmerald = new THREE.Color('#10b981');
+                const colorBlue = new THREE.Color('#3b82f6');
+
+                for (let i = 0; i < particlesCount; i++) {
+                    const i3 = i * 3;
+                    posArray[i3] = (Math.random() - 0.5) * 80;
+                    posArray[i3 + 1] = (Math.random() - 0.5) * 80;
+                    posArray[i3 + 2] = (Math.random() - 0.5) * 50;
+
+                    const rand = Math.random();
+                    const chosenColor = rand < 0.45 ? colorGold : (rand < 0.75 ? colorEmerald : colorBlue);
+                    colorArray[i3] = chosenColor.r;
+                    colorArray[i3 + 1] = chosenColor.g;
+                    colorArray[i3 + 2] = chosenColor.b;
+                }
+
+                const particlesGeometry = new THREE.BufferGeometry();
+                particlesGeometry.setAttribute('position', new THREE.BufferAttribute(posArray, 3));
+                particlesGeometry.setAttribute('color', new THREE.BufferAttribute(colorArray, 3));
+
+                const particlesMaterial = new THREE.PointsMaterial({
+                    size: 0.35,
+                    vertexColors: true,
+                    transparent: true,
+                    opacity: 0.85
+                });
+
+                const particlesMesh = new THREE.Points(particlesGeometry, particlesMaterial);
+                group4D.add(particlesMesh);
+
+                // Estructuras geométricas wireframe (Hipercubo / Icosaedros abstractos de seguridad)
+                const geo1 = new THREE.IcosahedronGeometry(11, 1);
+                const mat1 = new THREE.MeshBasicMaterial({
+                    color: 0xd4af37,
+                    wireframe: true,
+                    transparent: true,
+                    opacity: 0.11
+                });
+                const mesh1 = new THREE.Mesh(geo1, mat1);
+                mesh1.position.set(14, 4, -8);
+                group4D.add(mesh1);
+
+                const geo2 = new THREE.OctahedronGeometry(8, 1);
+                const mat2 = new THREE.MeshBasicMaterial({
+                    color: 0x10b981,
+                    wireframe: true,
+                    transparent: true,
+                    opacity: 0.10
+                });
+                const mesh2 = new THREE.Mesh(geo2, mat2);
+                mesh2.position.set(-16, -6, -10);
+                group4D.add(mesh2);
+
+                // Variables de interacción Mouse + Scroll (Dimensión temporal y espacial)
+                let mouseX = 0;
+                let mouseY = 0;
+                let targetX = 0;
+                let targetY = 0;
+                let scrollY = window.scrollY;
+
+                window.addEventListener('mousemove', (event) => {
+                    mouseX = (event.clientX / window.innerWidth) * 2 - 1;
+                    mouseY = -(event.clientY / window.innerHeight) * 2 + 1;
+                });
+
+                window.addEventListener('scroll', () => {
+                    scrollY = window.scrollY;
+                });
+
+                window.addEventListener('resize', () => {
+                    camera.aspect = window.innerWidth / window.innerHeight;
+                    camera.updateProjectionMatrix();
+                    renderer.setSize(window.innerWidth, window.innerHeight);
+                });
+
+                const clock = new THREE.Clock();
+
+                function animate4D() {
+                    requestAnimationFrame(animate4D);
+                    const elapsedTime = clock.getElapsedTime();
+
+                    // Suavizado de movimiento con el cursor
+                    targetX += (mouseX - targetX) * 0.05;
+                    targetY += (mouseY - targetY) * 0.05;
+
+                    // Rotación continua + paralaje 4D según scroll y mouse
+                    group4D.rotation.y = elapsedTime * 0.05 + targetX * 0.35;
+                    group4D.rotation.x = Math.sin(elapsedTime * 0.15) * 0.1 + targetY * 0.25 + (scrollY * 0.0005);
+
+                    mesh1.rotation.x = elapsedTime * 0.12;
+                    mesh1.rotation.y = elapsedTime * 0.18;
+                    mesh1.scale.setScalar(1 + Math.sin(elapsedTime * 0.8) * 0.06);
+
+                    mesh2.rotation.x = -elapsedTime * 0.15;
+                    mesh2.rotation.z = elapsedTime * 0.14;
+                    mesh2.scale.setScalar(1 + Math.cos(elapsedTime * 0.7) * 0.07);
+
+                    renderer.render(scene, camera);
+                }
+
+                animate4D();
+            } catch (error) {
+                console.warn('Renderizado 3D no disponible en este navegador:', error);
+            }
+        });
+
+        // 2. EFECTO 3D/4D TILT CON BRILLO DINÁMICO EN TARJETAS
+        const tiltCards = document.querySelectorAll('[data-tilt]');
+        tiltCards.forEach(card => {
+            const glare = card.querySelector('.card-glare');
+
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+
+                const rotateX = ((y - centerY) / centerY) * -7; // Inclinación vertical suave
+                const rotateY = ((x - centerX) / centerX) * 7;  // Inclinación horizontal suave
+
+                card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.015, 1.015, 1.015)`;
+
+                if (glare) {
+                    const percentX = (x / rect.width) * 100;
+                    const percentY = (y / rect.height) * 100;
+                    glare.style.background = `radial-gradient(circle at ${percentX}% ${percentY}%, rgba(255, 255, 255, 0.18), transparent 65%)`;
+                }
+            });
+
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)';
+            });
+        });
+
+        // 3. ANIMACIÓN DE CONTADORES DE CLIENTES SATISFECHOS AL HACER SCROLL
+        const counters = document.querySelectorAll('.counter');
+        let countersStarted = false;
+
+        const startCounters = () => {
+            counters.forEach(counter => {
+                const target = +counter.getAttribute('data-target');
+                const duration = 1800;
+                const stepTime = 20;
+                const steps = duration / stepTime;
+                const increment = target / steps;
+                let current = 0;
+
+                const timer = setInterval(() => {
+                    current += increment;
+                    if (current >= target) {
+                        counter.textContent = target.toLocaleString('es-CO');
+                        clearInterval(timer);
+                    } else {
+                        counter.textContent = Math.floor(current).toLocaleString('es-CO');
+                    }
+                }, stepTime);
+            });
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting && !countersStarted) {
+                    countersStarted = true;
+                    startCounters();
+                }
+            });
+        }, { threshold: 0.3 });
+
+        const testimonialsSection = document.getElementById('testimonios');
+        if (testimonialsSection) {
+            observer.observe(testimonialsSection);
+        }
+
+        // 4. FORMULARIO RÁPIDO CON REDIRECCIÓN DIRECTA A WHATSAPP (3118954342)
+        const whatsappForm = document.getElementById('whatsapp-form');
+        if (whatsappForm) {
+            whatsappForm.addEventListener('submit', function (e) {
+                e.preventDefault();
+                const nombre = document.getElementById('nombre').value.trim();
+                const servicio = document.getElementById('servicio').value;
+                const modalidad = document.getElementById('modalidad').value;
+                const mensajeExtra = document.getElementById('mensaje').value.trim();
+
+                let texto = `Hola, mi nombre es *${nombre}*. Quisiera información sobre el servicio de *${servicio}* (${modalidad}) en su oficina de Soacha San Mateo.`;
+                if (mensajeExtra) {
+                    texto += ` Detalle de mi caso: ${mensajeExtra}`;
+                }
+
+                const url = `https://wa.me/573118954342?text=${encodeURIComponent(texto)}`;
+                window.open(url, '_blank', 'noopener,noreferrer');
+            });
+        }
+    </script>
+</body>
+</html>
